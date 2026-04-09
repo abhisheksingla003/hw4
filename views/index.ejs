@@ -28,9 +28,9 @@
 </head>
 <body>
 
-    <h2>Character List</h2>
+    <h2>Character List </h2>
 
-    <!-- button + checkbox -->
+    
     <button onclick="toggleChildren()">Load Children</button>
     <label style="margin-left:10px;">
         <input type="checkbox" id="sortCheck">
@@ -39,19 +39,16 @@
 
     <hr>
 
-    <!-- looping through characters -->
     <% characters.forEach(char => { %>
 
         <div class="character">
 
-            <!-- IMPORTANT ORDER: nickname → house → birthdate -->
             <strong>
                 <%= char.nickname %>, 
                 <%= char.hogwartsHouse %>, 
                 <%= char.birthdate %>
             </strong>
 
-            <!-- children section -->
             <div class="children">
                 <% if (char.children && char.children.length > 0) { %>
 
@@ -74,14 +71,14 @@
 
                 let items = Array.from(section.children);
 
-                // sort if checkbox checked
+                // sort 
                 if (sortEnabled) {
                     items.sort((a, b) => a.innerText.localeCompare(b.innerText));
                     section.innerHTML = "";
                     items.forEach(item => section.appendChild(item));
                 }
 
-                // toggle visibility
+        
                 section.style.display =
                     section.style.display === "none" ? "block" : "none";
             });
